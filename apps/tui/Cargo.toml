@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 description = "Terminal user interface for Stegosaur"
+publish = false
 
 [lib]
 name = "stegosaur_tui"
@@ -15,7 +16,7 @@ path = "src/main.rs"
 
 [dependencies]
 ratatui = "0.30.2"
-stegosaur = { path = "../.." }
+stegosaur = { path = "../..", default-features = false, features = ["app"] }
 zeroize = "1.9.2"
 
 [dev-dependencies]

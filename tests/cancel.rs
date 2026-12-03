@@ -1,4 +1,5 @@
 //! The stop request is process-wide, so this file holds a single test and no other test binary shares it.
+#![cfg(feature = "app")]
 mod common;
 use common::natural_image;
 use stegosaur::app::hide::{run_hide, HideSpec, Layout, Naming, Payload};

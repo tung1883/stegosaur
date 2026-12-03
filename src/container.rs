@@ -16,9 +16,12 @@ use crate::error::{Error, Result};
 use rand::{RngCore, SeedableRng};
 use rand_chacha::ChaCha20Rng;
 
+/// Settings shared by embedding and extraction. Extraction needs the same values.
 #[derive(Clone, Copy, Debug)]
 pub struct Config {
+    /// Cost of turning a passphrase into a key.
     pub kdf: KdfParams,
+    /// How samples are changed.
     pub mode: Mode,
     /// Deniable layout only: fraction of each half's samples used (bits per sample).
     pub rate: f64,
@@ -44,9 +47,12 @@ impl Config {
     }
 }
 
+/// How payloads are arranged in a cover.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Layout {
+    /// One payload under one passphrase.
     Single,
+    /// Two slots under two passphrases; each opens only its own.
     Deniable,
 }
 
@@ -143,6 +149,7 @@ pub fn single_capacity<C: Carrier + ?Sized>(c: &C, cfg: &Config) -> usize {
     single_capacity_for_len(c.len(), cfg)
 }
 
+/// Encrypts `data` under `pass` and hides it in the cover.
 pub fn embed_single<C: Carrier + ?Sized>(c: &mut C, pass: &[u8], data: &[u8], cfg: &Config) -> Result<()> {
     embed_single_keys(c, pass, data, cfg).map(|_| ())
 }
@@ -176,6 +183,7 @@ pub fn embed_single_keys<C: Carrier + ?Sized>(c: &mut C, pass: &[u8], data: &[u8
     Ok(crate::overflow::tail_keys(&m))
 }
 
+/// Recovers what [`embed_single`] hid. A wrong passphrase and an untouched cover give the same error.
 pub fn extract_single<C: Carrier + ?Sized>(c: &C, pass: &[u8], cfg: &Config) -> Result<Vec<u8>> {
     extract_single_keys(c, pass, cfg).map(|(d, _)| d)
 }

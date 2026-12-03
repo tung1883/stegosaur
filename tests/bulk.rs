@@ -1,3 +1,4 @@
+#![cfg(feature = "app")]
 mod common;
 use common::natural_image;
 use std::path::PathBuf;

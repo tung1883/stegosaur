@@ -1,0 +1,32 @@
+2025-11-18 20:47:27.068 UTC [9241] ops@analytics LOG: duration: 223.827 ms statement: SELECT id, email FROM orders WHERE id = 6203;
+2025-11-17 19:33:56.077 UTC [4216] www-data@analytics LOG: could not receive data from client: Connection reset by peer
+2025-11-18 15:09:21.716 UTC [5917] ubuntu@orders FATAL: password authentication failed for user "ops"
+2025-11-14 21:35:31.316 UTC [28486] postgres@analytics LOG: duration: 627.642 ms statement: SELECT id, email FROM orders WHERE id = 24981;
+2025-11-17 04:34:26.674 UTC [30352] bob@orders LOG: connection authorized: user=ops database=app SSL enabled (protocol=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384, bits=256)
+2025-11-16 02:32:53.080 UTC [6382] backup@app LOG: automatic vacuum of table "billing.public.users": index scans: 1
+2025-11-17 00:15:55.262 UTC [25428] deploy@analytics LOG: checkpoint complete: wrote 28345 buffers (7.9%); 0 WAL file(s) added, 0 removed, 1 recycled; write=694.872 s, sync=0.008 s, total=425.328 s; distance=84611 kB
+2025-11-16 08:18:25.877 UTC [18396] carol@orders LOG: connection authorized: user=www-data database=billing SSL enabled (protocol=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384, bits=256)
+2025-11-14 17:44:20.422 UTC [18597] admin@billing FATAL: password authentication failed for user "ubuntu"
+2025-11-15 14:38:52.586 UTC [27512] backup@app ERROR: duplicate key value violates unique constraint "sessions_email_key"
+2025-11-17 07:35:54.311 UTC [25573] carol@app LOG: duration: 516.347 ms statement: SELECT id, email FROM events WHERE id = 39504;
+2025-11-17 05:30:03.060 UTC [18597] carol@analytics ERROR: duplicate key value violates unique constraint "sessions_email_key"
+2025-11-17 08:55:31.393 UTC [29618] git@billing LOG: could not receive data from client: Connection reset by peer
+2025-11-18 03:09:43.845 UTC [10002] bob@orders LOG: connection authorized: user=admin database=analytics SSL enabled (protocol=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384, bits=256)
+2025-11-16 23:48:23.384 UTC [13635] bob@billing LOG: duration: 687.687 ms statement: SELECT id, email FROM sessions WHERE id = 21240;
+2025-11-16 08:18:25.877 UTC [5917] alice@orders LOG: duration: 80.723 ms statement: SELECT id, email FROM users WHERE id = 56200;
+2025-11-17 14:56:20.744 UTC [4216] bob@orders LOG: duration: 848.174 ms statement: SELECT id, email FROM sessions WHERE id = 78288;
+2025-11-17 23:25:24.707 UTC [27590] jenkins@app DETAIL: Connection matched pg_hba.conf line 83: "host all all 203.0.113.128/32 scram-sha-256"
+2025-11-15 07:40:22.193 UTC [18597] ops@billing LOG: duration: 481.016 ms statement: SELECT id, email FROM orders WHERE id = 7820;
+2025-11-16 08:18:25.877 UTC [27182] jenkins@billing LOG: duration: 94.409 ms statement: SELECT id, email FROM events WHERE id = 60886;
+2025-11-16 02:32:53.080 UTC [27590] admin@analytics DETAIL: Connection matched pg_hba.conf line 83: "host all all 203.0.113.104/32 scram-sha-256"
+2025-11-14 20:09:44.900 UTC [5689] backup@billing FATAL: password authentication failed for user "ops"
+2025-11-19 17:30:44.869 UTC [6160] admin@analytics LOG: checkpoint complete: wrote 50137 buffers (8.8%); 0 WAL file(s) added, 0 removed, 1 recycled; write=12.084 s, sync=0.007 s, total=365.710 s; distance=91255 kB
+2025-11-14 11:40:38.242 UTC [10002] carol@orders LOG: checkpoint complete: wrote 48803 buffers (2.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=670.359 s, sync=0.006 s, total=871.534 s; distance=40129 kB
+2025-11-16 14:32:55.385 UTC [15467] backup@billing LOG: checkpoint starting: time
+2025-11-18 21:39:19.132 UTC [14348] alice@orders LOG: duration: 481.016 ms statement: SELECT id, email FROM sessions WHERE id = 86785;
+2025-11-17 04:56:44.308 UTC [24678] git@analytics LOG: duration: 481.016 ms statement: SELECT id, email FROM users WHERE id = 90747;
+2025-11-16 04:31:26.234 UTC [15467] alice@app LOG: duration: 598.992 ms statement: SELECT id, email FROM orders WHERE id = 36377;
+2025-11-15 03:56:56.766 UTC [24678] git@billing DETAIL: Connection matched pg_hba.conf line 111: "host all all 203.0.113.246/32 scram-sha-256"
+2025-11-19 17:30:44.869 UTC [6382] ubuntu@analytics LOG: checkpoint complete: wrote 28345 buffers (7.9%); 0 WAL file(s) added, 0 removed, 1 recycled; write=783.087 s, sync=0.004 s, total=17.258 s; distance=90747 kB
+2025-11-19 23:45:51.133 UTC [24678] carol@analytics LOG: connection authorized: user=jenkins database=billing SSL enabled (protocol=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384, bits=256)
+2025-11-17 03:25:10.678 UTC [9331] ubuntu@app LOG: duration: 5.926 ms statement: SELECT id, email FROM users WHERE id = 63355;

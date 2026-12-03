@@ -9,13 +9,18 @@
 
 use crate::carrier::ImageCarrier;
 
+/// How visible an embedding looks to the classical detectors in this module.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Risk {
+    /// score below 5
     Low,
+    /// score from 5 up to 20
     Medium,
+    /// score of 20 or more
     High,
 }
 
+/// Result of [`analyze`].
 #[derive(Clone, Copy, Debug)]
 pub struct Report {
     /// Westfeld p-value of embedding; unreliable on images with smooth histograms.
@@ -26,9 +31,11 @@ pub struct Report {
     pub spa: f64,
     /// 0..100, derived from max(rs, spa).
     pub score: f64,
+    /// The score as three levels.
     pub risk: Risk,
 }
 
+/// Runs the chi-square, RS and sample pair detectors on an image.
 pub fn analyze(img: &ImageCarrier) -> Report {
     let chi_p = chi_square(&img.samples);
     let planes = img.planes();
@@ -46,6 +53,7 @@ pub fn analyze(img: &ImageCarrier) -> Report {
     Report { chi_p, rs, spa, score, risk }
 }
 
+/// Westfeld and Pfitzmann's chi-square test: the p-value that pairs of values were equalised by embedding.
 pub fn chi_square(samples: &[u8]) -> f64 {
     let mut h = [0u64; 256];
     for &s in samples {

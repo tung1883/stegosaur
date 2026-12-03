@@ -1,4 +1,5 @@
 //! JPEG carrier: the coefficients must survive a rewrite exactly, and data must survive a real JPEG file.
+#![cfg(feature = "app")]
 mod common;
 use common::*;
 use rand::{Rng, SeedableRng};

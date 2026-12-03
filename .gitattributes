@@ -1,0 +1,4 @@
+# Compatibility fixtures are compared byte for byte: never convert their line endings.
+tests/fixtures/** -text
+# Compiled into the cover-text model, so every platform must build from the same bytes.
+assets/corpus.txt text eol=lf

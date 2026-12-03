@@ -76,7 +76,7 @@ pub fn carrier_info(path: &Path) -> Result<CarrierInfo> {
                     return Err(Error::Unsupported("lossy WebP: hidden data would not survive".into()));
                 }
             }
-            let (width, height) = image::image_dimensions(path)?;
+            let (width, height) = image::image_dimensions(path).map_err(crate::error::Error::image)?;
             Ok(CarrierInfo {
                 kind: match ext {
                     "png" => CarrierKind::Png,
@@ -92,7 +92,7 @@ pub fn carrier_info(path: &Path) -> Result<CarrierInfo> {
             })
         }
         Some("wav") => {
-            let r = hound::WavReader::open(path)?;
+            let r = hound::WavReader::open(path).map_err(crate::error::Error::wav)?;
             let spec = r.spec();
             if spec.sample_format != hound::SampleFormat::Int || spec.bits_per_sample != 16 {
                 return Err(Error::Unsupported("only 16-bit PCM WAV files can carry data".into()));

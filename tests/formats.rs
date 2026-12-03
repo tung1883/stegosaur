@@ -1,4 +1,5 @@
 //! Every supported cover format must carry a payload through a real save and reload.
+#![cfg(feature = "app")]
 mod common;
 use common::*;
 use stegosaur::app::files::{carrier_info, classify, CarrierKind, FileKind};

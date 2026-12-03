@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test the library, the command line and the terminal app
+        run: cargo test --release
+
+  library:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: The library builds and tests without the command line
+        run: cargo test --release -p stegosaur --no-default-features
+      - name: The package contains what it should
+        run: cargo package -p stegosaur --list
+      - name: The package builds on its own
+        run: cargo publish -p stegosaur --dry-run
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.88
+      - name: Build with the oldest Rust named in Cargo.toml
+        run: cargo check -p stegosaur --all-features
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      # Warnings are shown but do not fail yet: the existing ones are still to be cleared.
+      - run: cargo clippy --all-targets

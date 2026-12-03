@@ -689,9 +689,12 @@ pub fn probe(path: &Path) -> Result<(u32, u32)> {
     Ok((h.width, h.height))
 }
 
+/// A parsed JPEG that keeps everything needed to write it back with changed coefficients.
 #[derive(Clone)]
 pub struct Jpeg {
+    /// Width in pixels.
     pub width: u32,
+    /// Height in pixels.
     pub height: u32,
     head: Vec<u8>,
     tail: Vec<u8>,
@@ -711,6 +714,7 @@ pub struct Jpeg {
 }
 
 impl Jpeg {
+    /// Parses a baseline or progressive JPEG.
     pub fn parse(d: &[u8]) -> Result<Self> {
         let h = read_header(d)?;
         if h.progressive {
@@ -1248,6 +1252,7 @@ impl Jpeg {
         ImageCarrier::from_rgb(self.width, self.height, samples)
     }
 
+    /// Number of 8 by 8 coefficient blocks.
     pub fn block_count(&self) -> usize {
         self.blocks.len()
     }
@@ -1686,9 +1691,13 @@ fn parse_progressive(d: &[u8], h: Header) -> Result<Jpeg> {
 
 /// Luminance coefficients laid out as a block grid.
 pub struct LumaCoefs {
+    /// Width of the grid in blocks.
     pub gw: usize,
+    /// Height of the grid in blocks.
     pub gh: usize,
+    /// Quantisation table.
     pub q: [u16; 64],
+    /// The blocks, row by row.
     pub blocks: Vec<[i16; 64]>,
 }
 
@@ -1700,6 +1709,7 @@ pub struct JpegCarrier {
 }
 
 impl JpegCarrier {
+    /// Parses a JPEG held in memory.
     pub fn from_bytes(d: &[u8]) -> Result<Self> {
         let jpeg = Jpeg::parse(d)?;
         let mut idx = Vec::new();
@@ -1713,27 +1723,33 @@ impl JpegCarrier {
         Ok(Self { jpeg, idx })
     }
 
+    /// Reads a JPEG file.
     pub fn load(path: &Path) -> Result<Self> {
         Self::from_bytes(&std::fs::read(path)?)
     }
 
+    /// Encodes the JPEG with its current coefficients.
     pub fn to_bytes(&self) -> Result<Vec<u8>> {
         self.jpeg.to_bytes()
     }
 
+    /// The parsed JPEG.
     pub fn jpeg(&self) -> &Jpeg {
         &self.jpeg
     }
 
+    /// Writes the JPEG file.
     pub fn save(&self, path: &Path) -> Result<()> {
         std::fs::write(path, self.to_bytes()?)?;
         Ok(())
     }
 
+    /// Width in pixels.
     pub fn width(&self) -> u32 {
         self.jpeg.width
     }
 
+    /// Height in pixels.
     pub fn height(&self) -> u32 {
         self.jpeg.height
     }
