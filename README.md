@@ -175,6 +175,16 @@ Stegosaur chooses the layout from your files:
 
 Click a column heading to sort a list. Click it again to reverse the order.
 
+### 3.8 Use the terminal app
+
+Start `stegosaur-tui` in the folder that holds your files. It opens the same four screens, and every file in the folder is one keystroke away.
+
+<p align="center">
+  <img src="assets/steg-tui.png" width="720" alt="Stegosaur terminal app, Hide tab, in a terminal window">
+</p>
+
+`Tab` moves to the next field, the arrow keys change a value, `1` to `4` switch screens, `?` shows the keys and `Ctrl+Q` quits.
+
 ---
 
 ## 4 Performance
