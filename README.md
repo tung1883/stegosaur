@@ -8,6 +8,12 @@
 
 ---
 
+<p align="center">
+  <img src="assets/desktop.png" width="720" alt="Stegosaur desktop app, Hide tab, with sample cover files">
+</p>
+
+---
+
 ## 1 Description
 
 Stegosaur hides a secret file inside another file. The other file is the cover. Stegosaur encrypts the secret first. The cover looks the same to a person.
