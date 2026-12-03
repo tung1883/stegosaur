@@ -1,0 +1,56 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux-x64
+          - os: windows-latest
+            name: windows-x64
+          - os: macos-latest
+            name: macos-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test
+        run: cargo test --release
+      - name: Build
+        run: cargo build --release -p stegosaur -p stegosaur-tui
+      - name: Package
+        shell: bash
+        run: |
+          mkdir dist
+          ext=""; [ "$RUNNER_OS" = "Windows" ] && ext=".exe"
+          cp "target/release/stegosaur$ext" "target/release/stegosaur-tui$ext" README.md LICENSE-MIT LICENSE-APACHE dist/
+          cd dist
+          if [ "$RUNNER_OS" = "Windows" ]; then 7z a "../stegosaur-${{ matrix.name }}.zip" .; else tar -czf "../stegosaur-${{ matrix.name }}.tar.gz" .; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: stegosaur-${{ matrix.name }}.*
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - name: Create release with checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum stegosaur-* > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" stegosaur-* SHA256SUMS --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
