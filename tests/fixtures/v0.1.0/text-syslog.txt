@@ -1,0 +1,76 @@
+Nov 18 16:52:27 cache01 sudo: ops : TTY=pts/0 ; PWD=/home/ops ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 18 16:53:39 web01 kernel: [45910.426572] EXT4-fs (sda1): re-mounted. Opts: errors=remount-ro
+Nov 15 14:31:19 bastion kernel: [31495.262309] EXT4-fs (sda1): re-mounted. Opts: errors=remount-ro
+Nov 18 04:06:05 cache01 CRON[6477]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Nov 18 22:59:26 db01 sshd[29081]: Failed password for invalid user postgres from 203.0.113.234 port 36696 ssh2
+Nov 15 09:19:22 app03 dhclient[26980]: DHCPREQUEST for 10.7.32.195 on eth0 to 10.0.0.1 port 67
+Nov 15 16:53:39 bastion systemd-logind[27192]: Removed session 2561.
+Nov 15 09:19:22 app03 systemd[1]: Started Session 1275 of user ubuntu.
+Nov 16 12:25:24 web02 dhclient[22265]: DHCPREQUEST for 203.0.113.124 on eth0 to 10.0.0.1 port 67
+Nov 15 21:38:02 cache01 sshd[13106]: Accepted publickey for admin from 10.7.32.195 port 1205 ssh2: ED25519 SHA256:9IMMxSX1ro8IVYwQulMdrHVFzkj+qZBWaPb9CcXju4S
+Nov 14 21:38:02 cache01 systemd[1]: Started Session 829 of user deploy.
+Nov 17 17:23:47 db01 sshd[11537]: Failed password for invalid user ops from 203.0.113.36 port 17630 ssh2
+Nov 17 17:22:39 cache01 sshd[5709]: Accepted publickey for deploy from 203.0.113.71 port 62182 ssh2
+Nov 14 22:56:25 db01 systemd[1]: Reached target Timers.
+Nov 14 22:02:41 cache01 systemd[1]: Starting Daily apt download activities...
+Nov 16 00:09:43 bastion sshd[2879]: Failed password for invalid user bob from 10.5.185.189 port 19402 ssh2
+Nov 16 13:57:38 cache01 dhclient[26980]: DHCPREQUEST for 192.168.1.235 on eth0 to 10.0.0.1 port 67
+Nov 14 12:25:24 cache01 sudo: git : TTY=pts/0 ; PWD=/home/git ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 15 09:50:35 web01 sshd[29855]: pam_unix(sshd:session): session opened for user postgres by (uid=0)
+Nov 18 17:22:47 cache01 sshd[25853]: Connection closed by 10.2.7.185 port 32527 [preauth]
+Nov 18 04:28:42 bastion systemd-logind[22265]: Removed session 2854.
+Nov 18 04:06:05 db01 sshd[925]: Connection closed by 10.0.40.91 port 1205 [preauth]
+Nov 18 22:59:26 app03 sudo: alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 18 04:35:14 app03 systemd[1]: Starting Daily apt download activities...
+Nov 16 20:05:16 bastion sshd[912]: Connection closed by 10.7.153.126 port 56163 [preauth]
+Nov 17 05:04:39 web01 sshd[1577]: Failed password for invalid user postgres from 10.4.188.55 port 13402 ssh2
+Nov 14 13:34:05 app03 dhclient[454]: DHCPREQUEST for 192.168.1.119 on eth0 to 10.0.0.1 port 67
+Nov 14 07:41:02 db01 systemd-logind[5582]: Removed session 390.
+Nov 17 20:08:47 web02 systemd[1]: Started Session 693 of user www-data.
+Nov 17 12:03:03 bastion sshd[1577]: Accepted publickey for bob from 192.168.0.17 port 42828 ssh2
+Nov 14 07:54:43 db01 dhclient[10084]: DHCPREQUEST for 192.168.1.184 on eth0 to 10.0.0.1 port 67
+Nov 16 12:42:30 bastion sshd[26980]: Accepted publickey for ubuntu from 10.3.15.32 port 54975 ssh2: ED25519 SHA256:DsM2OZI1AnGy28n9WpGg9EPD2/w+3P608F1YHHxfRjp
+Nov 16 00:17:37 app03 kernel: [16113.094502] EXT4-fs (sda1): re-mounted. Opts: errors=remount-ro
+Nov 18 17:08:57 web02 dhclient[11121]: DHCPREQUEST for 192.168.3.15 on eth0 to 10.0.0.1 port 67
+Nov 15 11:38:44 cache01 sshd[912]: Failed password for invalid user ops from 192.168.1.119 port 58384 ssh2
+Nov 16 07:54:43 app03 systemd[1]: Starting Daily apt download activities...
+Nov 19 16:00:04 bastion sshd[13878]: Connection closed by 203.0.113.181 port 47766 [preauth]
+Nov 16 23:40:18 app03 sshd[12221]: Connection closed by 192.168.3.15 port 19221 [preauth]
+Nov 19 22:20:44 cache01 systemd[1]: Started Session 390 of user carol.
+Nov 15 01:47:26 db01 sshd[16195]: Connection closed by 192.168.0.119 port 28884 [preauth]
+Nov 14 14:31:19 web02 sudo: backup : TTY=pts/0 ; PWD=/home/backup ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 14 12:58:54 app03 sshd[15105]: Connection closed by 10.4.188.55 port 56401 [preauth]
+Nov 14 22:20:44 db01 dhclient[17136]: DHCPREQUEST for 10.0.40.91 on eth0 to 10.0.0.1 port 67
+Nov 18 17:02:40 db01 sudo: alice : TTY=pts/0 ; PWD=/home/alice ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 17 13:52:46 bastion systemd[1]: Started Session 2809 of user deploy.
+Nov 16 13:06:12 db01 CRON[23595]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Nov 14 13:43:25 app03 systemd[1]: Started Session 1049 of user ops.
+Nov 18 07:32:29 cache01 sshd[20488]: Connection closed by 10.5.185.189 port 37597 [preauth]
+Nov 17 12:42:30 web01 sshd[8651]: pam_unix(sshd:session): session opened for user alice by (uid=0)
+Nov 16 20:21:19 db01 sshd[12971]: Accepted publickey for git from 10.3.179.213 port 47183 ssh2
+Nov 17 18:20:32 db01 sshd[925]: Accepted publickey for alice from 192.168.0.17 port 37597 ssh2: ED25519 SHA256:VBEAv+jNj2jPq6VFvC24dkHxisG/P86fzzsexE070ms
+Nov 16 22:53:00 bastion CRON[17136]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+Nov 14 14:54:18 web01 systemd[1]: Starting Daily apt download activities...
+Nov 19 01:47:26 app03 sudo: ops : TTY=pts/0 ; PWD=/home/ops ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 15 15:28:59 bastion sshd[5582]: Connection closed by 192.168.0.105 port 23713 [preauth]
+Nov 16 18:33:05 web02 kernel: [49644.877406] EXT4-fs (sda1): re-mounted. Opts: errors=remount-ro
+Nov 18 00:41:16 cache01 systemd-logind[11480]: Removed session 610.
+Nov 16 15:21:27 web01 sshd[16583]: pam_unix(sshd:session): session opened for user admin by (uid=0)
+Nov 18 13:52:46 db01 sudo: backup : TTY=pts/0 ; PWD=/home/backup ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx
+Nov 17 23:36:36 cache01 kernel: [82548.411655] EXT4-fs (sda1): re-mounted. Opts: errors=remount-ro
+Nov 18 23:40:18 cache01 systemd[1]: Starting Daily apt download activities...
+Nov 15 15:29:47 web01 sshd[16195]: pam_unix(sshd:session): session opened for user jenkins by (uid=0)
+Nov 18 12:42:30 db01 sshd[12971]: Failed password for invalid user ubuntu from 203.0.113.234 port 5331 ssh2: ED25519 SHA256:Jg6LfSXYzl5DSXhkwt/q054O+Dt2+bhlQjxOFIJBpw8
+Nov 14 04:08:33 app03 kernel: [82548.411655] EXT4-fs (sda1): re-mounted. Opts: errors=remount-ro
+Nov 15 14:31:19 bastion kernel: [31495.262309] EXT4-fs (sda1): re-mounted. Opts: errors=remount-ro
+Nov 16 17:30:44 db01 dhclient[523]: DHCPREQUEST for 192.168.2.137 on eth0 to 10.0.0.1 port 67
+Nov 19 00:41:16 cache01 kernel: [16365.523386] EXT4-fs (sda1): re-mounted. Opts: errors=remount-ro
+Nov 17 20:08:47 bastion sshd[912]: pam_unix(sshd:session): session opened for user jenkins by (uid=0)
+Nov 17 13:33:52 bastion sshd[6477]: Accepted publickey for jenkins from 10.3.15.32 port 5800 ssh2: ED25519 SHA256:dpDWaK2/PNpFfBXFvUThKRcAk4SzuKadOwdi4dQI1E3
+Nov 17 04:08:33 app03 dhclient[1577]: DHCPREQUEST for 10.4.188.55 on eth0 to 10.0.0.1 port 67
+Nov 19 20:47:22 db01 sshd[1079]: Accepted publickey for bob from 203.0.113.124 port 45599 ssh2: ED25519 SHA256:DsM2OZI1AnGy28n9WpGg9EPD2/w+3P608F1YHHxfRjp
+Nov 18 04:28:42 bastion systemd-logind[22265]: Removed session 2854.
+Nov 15 17:46:04 bastion sshd[28465]: pam_unix(sshd:session): session opened for user postgres by (uid=0)
+Nov 18 17:24:43 bastion systemd[1]: Reached target Timers.
+Nov 14 22:56:25 web02 kernel: [16113.094502] EXT4-fs (sda1): re-mounted. Opts: errors=remount-ro
+Nov 14 22:59:26 app03 systemd-logind[13106]: Removed session 2561.
