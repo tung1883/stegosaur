@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/stegosaur.png" width="170" alt="Stegosaur logo: a small green stegosaurus">
+  <img src="https://raw.githubusercontent.com/tung1883/stegosaur/main/assets/stegosaur.png" width="170" alt="Stegosaur logo: a small green stegosaurus">
 </p>
 
 <h1 align="center">Stegosaur</h1>
@@ -9,7 +9,7 @@
 ---
 
 <p align="center">
-  <img src="assets/desktop.png" width="720" alt="Stegosaur desktop app, Hide tab, with sample cover files">
+  <img src="https://raw.githubusercontent.com/tung1883/stegosaur/main/assets/desktop.png" width="720" alt="Stegosaur desktop app, Hide tab, with sample cover files">
 </p>
 
 ---
@@ -71,7 +71,7 @@ A wrong passphrase gives the same result as a file with no secret. This is inten
 
 ### 2.1 Requirements
 
-- Rust 1.85 or later (install from <https://rustup.rs>)
+- Rust 1.88 or later (install from <https://rustup.rs>)
 - Windows only, desktop app: Microsoft WebView2 
 
 ### 2.2 Build
@@ -193,17 +193,32 @@ Test computer: AMD Ryzen 5 5600H, release build. Payload: half of the capacity.
 
 | Image size | Capacity | Hide | Recover | Detector scan |
 |---|---|---|---|---|
-| 1 MP | 343 KB | 106 ms | 93 ms | 10 ms |
-| 4 MP | 1.4 MB | 307 ms | 255 ms | 39 ms |
-| 8 MP | 2.7 MB | 573 ms | 465 ms | 74 ms |
-| 24 MP | 8.2 MB | 2.1 s | 1.7 s | 227 ms |
+| 1 MP | 343 KB | 112 ms | 93 ms | 31 ms |
+| 4 MP | 1.4 MB | 308 ms | 244 ms | 136 ms |
+| 8 MP | 2.7 MB | 582 ms | 447 ms | 235 ms |
+| 24 MP | 8.2 MB | 2.1 s | 1.8 s | 721 ms |
 
 - Key derivation (scrypt) takes about 53 ms for each file.
 - The Hidden layout on an 8 MP image takes 171 ms to hide and 80 ms to recover.
-- A 24 MP JPEG takes about 300 ms for each step: read, hide, write, recover.
+- A 24 MP JPEG takes about 320 ms to read, 680 ms to hide, 300 ms to write and 260 ms to recover.
 - Bulk recovery of 12 files with 5 passphrases takes 1.7 s.
 
 To repeat the test, do `cargo run --release --example bench`.
+
+### 4.1 Compared with other Rust libraries
+
+Same computer, `cargo bench`.
+
+| Operation | Stegosaur | Other library |
+|---|---|---|
+| Reed-Solomon encode, one block (223 data, 32 parity) | 1.3 µs | `reed-solomon` 0.2: 7.5 µs |
+| Reed-Solomon decode, 8 errors | 8.5 µs | `reed-solomon` 0.2: 53 µs |
+| Secret sharing, split 16 KB (3 of 5) | 87 µs | `sharks`: 1.1 ms |
+| Secret sharing, combine 16 KB | 20 µs | `sharks`: 654 µs |
+| Hide 8 KB in a 512x512 image, fast test key | 1.3 ms | `steganography` 1.0.2: 1.5 ms, without encryption |
+| Recover it | 0.71 ms | `steganography` 1.0.2: 0.65 ms, without encryption |
+
+The last two rows do not do the same work: Stegosaur encrypts and spreads the data by key, the other library writes it into the transparency channel. With the normal key settings, key derivation adds about 55 ms.
 
 ---
 
