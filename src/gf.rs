@@ -60,14 +60,12 @@ pub static NIBBLES: [[u8; 32]; 256] = build_nibbles(&MUL);
 
 /// Borrowed view of the tables, kept so callers can write `tables().mul[a][b]`.
 pub struct Tables {
-    pub exp: &'static [u8; 510],
-    pub log: &'static [u8; 256],
     pub mul: &'static [[u8; 256]; 256],
 }
 
 #[inline]
 pub fn tables() -> Tables {
-    Tables { exp: &EXP, log: &LOG, mul: &MUL }
+    Tables { mul: &MUL }
 }
 
 #[inline]

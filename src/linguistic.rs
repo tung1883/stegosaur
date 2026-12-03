@@ -14,19 +14,24 @@ use crate::error::{Error, Result};
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 
+/// The identifier of the start-of-text token.
 pub const BOS: u32 = 0;
 const PUNCT: &[char] = &[',', '.', ';', ':', '!', '?'];
 
+/// A deterministic next-word model that cover text is generated from.
 pub trait LanguageModel {
     /// Next-word candidates (id, weight) for the given context, in a deterministic order.
     /// Must be a pure function of `context`: encoder and decoder both call it.
     fn candidates(&self, context: &[u32]) -> Vec<(u32, u64)>;
+    /// The text of a token.
     fn word(&self, id: u32) -> &str;
+    /// The identifier of a token, if the model knows it.
     fn id(&self, word: &str) -> Option<u32>;
     /// How text is split into model tokens; must invert `detokenize`.
     fn tokenize(&self, text: &str) -> Vec<String> {
         tokenize(text)
     }
+    /// Joins tokens back into text.
     fn detokenize(&self, tokens: &[&str]) -> String {
         detokenize(tokens)
     }
@@ -36,6 +41,7 @@ pub trait LanguageModel {
     }
 }
 
+/// How text is split into tokens.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum TokenizerKind {
     /// Words with punctuation split off; for sentences.
@@ -44,8 +50,10 @@ pub enum TokenizerKind {
     Lines,
 }
 
+/// The token that stands for a line break.
 pub const NEWLINE: &str = "\n";
 
+/// Splits into whitespace-separated fields, with [`NEWLINE`] tokens between lines.
 pub fn tokenize_lines(text: &str) -> Vec<String> {
     let parts: Vec<&str> = text.split('\n').collect();
     let mut out = Vec::new();
@@ -58,6 +66,7 @@ pub fn tokenize_lines(text: &str) -> Vec<String> {
     out
 }
 
+/// Joins what [`tokenize_lines`] produced.
 pub fn detokenize_lines(tokens: &[&str]) -> String {
     let mut s = String::new();
     for t in tokens {
@@ -73,6 +82,7 @@ pub fn detokenize_lines(tokens: &[&str]) -> String {
     s
 }
 
+/// Splits into words, with punctuation as separate tokens.
 pub fn tokenize(text: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut cur = String::new();
@@ -96,6 +106,7 @@ pub fn tokenize(text: &str) -> Vec<String> {
     out
 }
 
+/// Joins what [`tokenize`] produced.
 pub fn detokenize(tokens: &[&str]) -> String {
     let mut s = String::new();
     for (i, t) in tokens.iter().enumerate() {
@@ -108,6 +119,7 @@ pub fn detokenize(tokens: &[&str]) -> String {
     s
 }
 
+/// A word-level n-gram model.
 pub struct NgramModel {
     vocab: Vec<String>,
     index: HashMap<String, u32>,
@@ -120,6 +132,7 @@ pub struct NgramModel {
     min_cands: usize,
 }
 
+/// The number of preceding tokens used when none is given.
 pub const DEFAULT_ORDER: usize = 2;
 
 impl NgramModel {
@@ -128,6 +141,7 @@ impl NgramModel {
         Self::train_with(corpus, top_k, TokenizerKind::Prose)
     }
 
+    /// Trains a model for the given kind of text with the default order.
     pub fn train_with(corpus: &str, top_k: usize, kind: TokenizerKind) -> Self {
         Self::train_ordered(corpus, top_k, kind, DEFAULT_ORDER)
     }
@@ -178,10 +192,12 @@ impl NgramModel {
         }
     }
 
+    /// The number of preceding tokens the model conditions on.
     pub fn order(&self) -> usize {
         self.levels.len()
     }
 
+    /// The built-in English prose model.
     pub fn default_english() -> Self {
         Self::train(include_str!("../assets/corpus.txt"), 16)
     }

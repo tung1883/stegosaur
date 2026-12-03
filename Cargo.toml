@@ -1,12 +1,40 @@
 [package]
 name = "stegosaur"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
+rust-version = "1.88"
 license = "MIT OR Apache-2.0"
+description = "Hide encrypted files inside images, audio and text. Library and command line tool."
+repository = "https://github.com/tung1883/stegosaur"
+readme = "README.md"
+keywords = ["steganography", "encryption", "privacy", "jpeg", "cli"]
+categories = ["cryptography", "command-line-utilities", "multimedia::images"]
+# an allow list: screenshots, apps and developer tools stay out of the published package.
+# assets/corpus.txt is compiled into the library.
+include = [
+    "/src/**",
+    "/assets/corpus.txt",
+    "/tests/**",
+    "!/tests/fixtures/**",
+    "!/tests/compat.rs",
+    "/benches/**",
+    "/examples/hide_reveal.rs",
+    "/CHANGELOG.md",
+    "/README.md",
+    "/LICENSE-MIT",
+    "/LICENSE-APACHE",
+]
+
+[features]
+default = ["cli"]
+# the `stegosaur` command; library users can turn it off and leave out its argument parser
+cli = ["dep:clap", "app"]
+# the service layer behind Stegosaur's own programs; may change in any release
+app = ["dep:zeroize"]
 
 [dependencies]
 chacha20poly1305 = "0.11.0"
-clap = { version = "4.6.8", features = ["derive", "env"] }
+clap = { version = "4.6.8", features = ["derive", "env"], optional = true }
 claxon = "0.4"
 flacenc = "0.5.1"
 hkdf = "0.13.0"
@@ -17,7 +45,7 @@ rand_chacha = "0.3"
 scrypt = "0.12.0"
 sha2 = "0.11.1"
 thiserror = "2.0.21"
-zeroize = "1.9.2"
+zeroize = { version = "1.9.2", optional = true }
 
 [dev-dependencies]
 criterion = "0.8.2"
@@ -29,6 +57,20 @@ reed-solomon = "0.2.1"
 sharks = "0.5.0"
 steganography = "1.0.2"
 tempfile = "3.27.0"
+
+[[bin]]
+name = "stegosaur"
+path = "src/main.rs"
+required-features = ["cli"]
+
+# these drive the command, so they need it built
+[[test]]
+name = "cli"
+required-features = ["cli"]
+
+[[test]]
+name = "compat"
+required-features = ["cli"]
 
 [[bench]]
 name = "bench"

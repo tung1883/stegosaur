@@ -16,8 +16,11 @@ const HEADER: usize = SHARE_OVERHEAD;
 /// One decoded share together with the metadata that says which split it belongs to.
 #[derive(Clone)]
 pub struct ShareBlob {
+    /// Number of shares needed to rebuild the secret.
     pub k: u8,
+    /// Number of shares made.
     pub n: u8,
+    /// Random identifier shared by the shares of one split.
     pub id: [u8; 8],
     secret_len: u32,
     digest: [u8; 32],
@@ -35,6 +38,7 @@ impl ShareBlob {
         v
     }
 
+    /// Reads a share, or `None` if the bytes are not a consistent share of this version.
     pub fn decode(b: &[u8]) -> Option<Self> {
         if b.len() <= HEADER || b[0] != VERSION {
             return None;

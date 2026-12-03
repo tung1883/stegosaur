@@ -1,3 +1,5 @@
+//! Cover files and the samples in them that can carry data.
+
 use crate::error::{Error, Result};
 use rand::RngCore;
 use std::path::Path;
@@ -9,18 +11,22 @@ pub const AUDIO_EXTS: &[&str] = &["wav", "flac"];
 /// JPEG is embedded in the DCT coefficients, not the pixels.
 pub const JPEG_EXTS: &[&str] = &["jpg", "jpeg"];
 
+/// The extension of `path` in lower case.
 pub fn ext_of(path: &Path) -> Option<String> {
     path.extension().and_then(|e| e.to_str()).map(|e| e.to_ascii_lowercase())
 }
 
+/// Whether the extension names a lossless image format this crate reads.
 pub fn is_image_ext(ext: &str) -> bool {
     IMAGE_EXTS.contains(&ext)
 }
 
+/// Whether the extension names an audio format this crate reads.
 pub fn is_audio_ext(ext: &str) -> bool {
     AUDIO_EXTS.contains(&ext)
 }
 
+/// Whether the extension names a JPEG file.
 pub fn is_jpeg_ext(ext: &str) -> bool {
     JPEG_EXTS.contains(&ext)
 }
@@ -43,6 +49,7 @@ pub fn webp_is_lossless(bytes: &[u8]) -> bool {
     false
 }
 
+/// How a sample is changed when its lowest bit has to differ.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Mode {
     /// Overwrite the LSB. Fast but trivially detected by chi-square / RS / SPA.
@@ -53,13 +60,18 @@ pub enum Mode {
 
 /// An integer sample array whose least significant bits can carry data.
 pub trait Carrier {
+    /// Number of samples.
     fn len(&self) -> usize;
+    /// The value of sample `i`.
     fn get(&self, i: usize) -> i32;
+    /// Sets sample `i`.
     fn set(&mut self, i: usize, v: i32);
+    /// Smallest and largest value a sample may take.
     fn bounds(&self) -> (i32, i32);
     /// Bytes that stay constant under embedding; used as KDF salt material.
     fn geometry(&self) -> Vec<u8>;
 
+    /// Whether there are no samples.
     fn is_empty(&self) -> bool {
         self.len() == 0
     }
@@ -72,11 +84,13 @@ pub trait Carrier {
         false
     }
 
+    /// The cost of changing each sample, for carriers that embed adaptively.
     fn costs(&self) -> Option<Vec<f32>> {
         None
     }
 }
 
+/// Puts `bit` into the lowest bit of sample `i`, keeping the value within the carrier's bounds.
 #[inline]
 pub fn write_bit<C: Carrier + ?Sized, R: RngCore>(c: &mut C, i: usize, bit: u8, mode: Mode, rng: &mut R) {
     let v = c.get(i);
@@ -101,14 +115,19 @@ pub fn write_bit<C: Carrier + ?Sized, R: RngCore>(c: &mut C, i: usize, bit: u8, 
     c.set(i, nv);
 }
 
+/// A lossless image held as 8-bit RGB samples.
 #[derive(Clone)]
 pub struct ImageCarrier {
+    /// Width in pixels.
     pub width: u32,
+    /// Height in pixels.
     pub height: u32,
+    /// Samples row by row, three per pixel: red, green, blue.
     pub samples: Vec<u8>,
 }
 
 impl ImageCarrier {
+    /// Builds an image from `width * height * 3` samples.
     pub fn from_rgb(width: u32, height: u32, samples: Vec<u8>) -> Result<Self> {
         if samples.len() != (width as usize) * (height as usize) * 3 {
             return Err(Error::Invalid("sample count does not match dimensions".into()));
@@ -116,6 +135,7 @@ impl ImageCarrier {
         Ok(Self { width, height, samples })
     }
 
+    /// Reads an image file. Lossy WebP is refused because it would destroy the data.
     pub fn load(path: &Path) -> Result<Self> {
         if ext_of(path).as_deref() == Some("webp") {
             let mut head = vec![0u8; 4096];
@@ -124,7 +144,7 @@ impl ImageCarrier {
                 return Err(Error::Unsupported("lossy WebP cannot carry data (only lossless WebP can)".into()));
             }
         }
-        let img = image::open(path)?.to_rgb8();
+        let img = image::open(path).map_err(crate::error::Error::image)?.to_rgb8();
         Ok(Self { width: img.width(), height: img.height(), samples: img.into_raw() })
     }
 
@@ -141,11 +161,11 @@ impl ImageCarrier {
                 self.width,
                 self.height,
                 image::ExtendedColorType::Rgb8,
-            )?;
+            ).map_err(crate::error::Error::image)?;
         } else {
             let img = image::RgbImage::from_raw(self.width, self.height, self.samples.clone())
                 .ok_or_else(|| Error::Invalid("bad image buffer".into()))?;
-            img.save(path)?;
+            img.save(path).map_err(crate::error::Error::image)?;
         }
         Ok(())
     }
@@ -186,23 +206,27 @@ impl Carrier for ImageCarrier {
     }
 }
 
+/// 16-bit audio held as samples.
 #[derive(Clone)]
 pub struct WavCarrier {
+    /// Channel count, sample rate and sample format.
     pub spec: hound::WavSpec,
+    /// Interleaved samples.
     pub samples: Vec<i16>,
 }
 
 impl WavCarrier {
+    /// Reads a WAV or FLAC file, chosen by extension.
     pub fn load(path: &Path) -> Result<Self> {
         if ext_of(path).as_deref() == Some("flac") {
             return Self::load_flac(path);
         }
-        let mut r = hound::WavReader::open(path)?;
+        let mut r = hound::WavReader::open(path).map_err(crate::error::Error::wav)?;
         let spec = r.spec();
         if spec.sample_format != hound::SampleFormat::Int || spec.bits_per_sample != 16 {
             return Err(Error::Unsupported("only 16-bit PCM WAV is supported".into()));
         }
-        let samples = r.samples::<i16>().collect::<std::result::Result<Vec<_>, _>>()?;
+        let samples = r.samples::<i16>().collect::<std::result::Result<Vec<_>, _>>().map_err(crate::error::Error::wav)?;
         Ok(Self { spec, samples })
     }
 
@@ -240,15 +264,16 @@ impl WavCarrier {
         Ok(())
     }
 
+    /// Writes a WAV or FLAC file, chosen by extension.
     pub fn save(&self, path: &Path) -> Result<()> {
         if ext_of(path).as_deref() == Some("flac") {
             return self.save_flac(path);
         }
-        let mut w = hound::WavWriter::create(path, self.spec)?;
+        let mut w = hound::WavWriter::create(path, self.spec).map_err(crate::error::Error::wav)?;
         for &s in &self.samples {
-            w.write_sample(s)?;
+            w.write_sample(s).map_err(crate::error::Error::wav)?;
         }
-        w.finalize()?;
+        w.finalize().map_err(crate::error::Error::wav)?;
         Ok(())
     }
 }
@@ -277,9 +302,13 @@ impl Carrier for WavCarrier {
     }
 }
 
+/// A cover of any supported kind.
 pub enum AnyCarrier {
+    /// A lossless image.
     Image(ImageCarrier),
+    /// WAV or FLAC audio.
     Wav(WavCarrier),
+    /// A JPEG image, embedded in its coefficients.
     Jpeg(crate::jpeg::JpegCarrier),
 }
 
@@ -334,6 +363,7 @@ impl Carrier for AnyCarrier {
 }
 
 impl AnyCarrier {
+    /// Reads a cover, choosing the kind by extension.
     pub fn load(path: &Path) -> Result<Self> {
         let ext = ext_of(path);
         match ext.as_deref() {
@@ -347,6 +377,7 @@ impl AnyCarrier {
         }
     }
 
+    /// Writes the cover to `path`.
     pub fn save(&self, path: &Path) -> Result<()> {
         match self {
             Self::Image(c) => c.save(path),

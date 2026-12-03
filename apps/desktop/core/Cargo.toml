@@ -4,9 +4,10 @@ version = "0.1.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 description = "Operations behind the Stegosaur desktop app, free of any UI toolkit"
+publish = false
 
 [dependencies]
-stegosaur = { path = "../../.." }
+stegosaur = { path = "../../..", default-features = false, features = ["app"] }
 serde = { version = "1", features = ["derive"] }
 zeroize = "1.9.2"
 
